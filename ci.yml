@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php:
+    name: PHP syntax + smoke + migration dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo, pdo_mysql, mbstring, json, openssl, intl, gd
+          coverage: none
+
+      - name: Install sqlite3 CLI (migration harness reader)
+        run: sudo apt-get update -y && sudo apt-get install -y sqlite3
+
+      - name: PHP syntax check (every PHP file)
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            php -l "$f" >/dev/null || fail=1
+          done < <(find panel kb -name '*.php' -print0)
+          exit $fail
+
+      - name: Smoke test (no database)
+        run: php panel/tests/smoke.php
+
+      - name: Migration harness check (needs ../jamalek-admin-panel-v2-work/app.db — skipped when absent)
+        run: |
+          if [ -f ../jamalek-admin-panel-v2-work/app.db ]; then
+            php panel/tools/migration/migrate.php --check
+            php panel/tools/migration/migrate.php --dry-run > /tmp/dry-run-report.md
+            grep -q 'Total: 3487 rows' /tmp/dry-run-report.md
+          else
+            echo 'No ../jamalek-admin-panel-v2-work/app.db in this checkout (live data lives outside the repo, R17) — dry-run skipped by design.'
+          fi
