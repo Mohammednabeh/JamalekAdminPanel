@@ -1,0 +1,7 @@
+# uploads/ — service images and payment proofs (S1+).
+# No script execution here, ever: uploaded files are data, not code.
+# (No php_admin_flag here: it breaks PHP-FPM hosts. The FilesMatch deny
+# below is the portable guard.)
+<FilesMatch "\.(php|phtml|php\d|phar|cgi|pl|py|sh)$">
+    Require all denied
+</FilesMatch>
