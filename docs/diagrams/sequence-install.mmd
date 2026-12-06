@@ -1,0 +1,34 @@
+%% Sequence — التثبيت Setup Wizard (SDD §7)
+%% Render: mmdc -i sequence-install.mmd -o sequence-install.png
+sequenceDiagram
+    autonumber
+    actor I as المثبِّت (الفريق / العميل)
+    participant W as install/index.php
+    participant CHK as فحص البيئة
+    participant DB as MySQL
+    participant MIG as ترحيلات 0001..0007
+    participant CFG as config.php
+    participant KB as توليد KB المركز
+
+    I->>W: فتح المثبّت
+    W->>W: فحص القفل installed.lock
+    alt مثبَّت بالفعل
+        W-->>I: «النظام مثبَّت بالفعل» — بلا نموذج
+    else غير مثبَّت
+        W->>CHK: فحص PHP 8.1+ والامتدادات والمجلدات والرفع
+        CHK-->>W: جدول نتائج صفًا بصف
+        W-->>I: عرض النتائج (توقف عند أي فشل)
+        I->>W: إعدادات DB + مسارات + سر KB
+        W->>DB: اختبار الاتصال + صلاحية إنشاء الجداول
+        DB-->>W: نجاح
+        I->>W: بيانات المنظمة + العملة + اللغة + فرع + أول أدمن
+        W-->>I: ملخص للمراجعة + زر تأكيد
+        I->>W: تأكيد التنفيذ
+        W->>MIG: تطبيق الترحيلات بالترتيب + تسجيل في migrations
+        MIG->>DB: إنشاء 56 جدولًا + seed القالب النظيف
+        W->>CFG: كتابة config.php (0600) + القفل installed.lock
+        W->>KB: توليد <clinic>_knowledge_base.json من الكتالوج (فارغ)
+        W-->>I: تقرير نجاح + رابط الدخول
+    end
+
+    Note over W,MIG: أي خطأ أثناء التنفيذ → تراجع كامل:<br/>حذف جداول الدفعة + حذف config.php + رسالة تحدد الخطوة

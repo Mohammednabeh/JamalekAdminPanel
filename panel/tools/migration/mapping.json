@@ -1,0 +1,6321 @@
+{
+  "version": "0.1.0-S0-DRAFT",
+  "source": "app.db (legacy panel, SQLite) — read-only copy kept OUTSIDE the repo at ../jamalek-admin-panel-v2-work/app.db (R17, moved 2026-12-06); row counts below are from that copy",
+  "target": "MySQL/MariaDB (utf8mb4) — DDL in sql/0001..0007 (SDD §3.5, split §3.9)",
+  "rules": [
+    "No physical delete, ever: soft-deleted rows and reversal pairs migrate as-is.",
+    "No test accounts migrate; demo rows (demo=1) migrate flagged, excluded from seeds.",
+    "INTEGER epoch-ms timestamps stay BIGINT; money REAL -> DECIMAL(12,2).",
+    "price_status vocabulary and detail-line -> JSON-array mapping are fixed by the SDD."
+  ],
+  "tables": {
+    "app_roles": {
+      "mysql_table": "app_roles",
+      "rows": 10,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "key",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "permissions",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "is_system",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "app_users": {
+      "mysql_table": "app_users",
+      "rows": 11,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "display_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "password_salt",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "password_hash",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "role_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_seen_marker",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "nav_prefs",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "theme",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "audit_log": {
+      "mysql_table": "audit_log",
+      "rows": 1621,
+      "migration": "0006_system.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "actor_user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "actor_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "action",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "detail",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "actor_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "result",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "entity_type",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "entity_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "session_label",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "auth_sessions": {
+      "mysql_table": "auth_sessions",
+      "rows": 125,
+      "migration": "not_migrated (SDD §3.1 — PHP file sessions)",
+      "columns": [
+        {
+          "name": "token",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch_key",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "blocked_times": {
+      "mysql_table": "blocked_times",
+      "rows": 2,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "staff_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "resource_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "start_time",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "end_time",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "label",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "bookings": {
+      "mysql_table": "bookings",
+      "rows": 90,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "staff_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "start_time",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "end_time",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "duration_min",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "price_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "notes",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "device_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "branches": {
+      "mysql_table": "branches",
+      "rows": 2,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "key",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "address",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "open_time",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "close_time",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "work_days",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "slot_interval_min",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "cashback_ledger": {
+      "mysql_table": "cashback_ledger",
+      "rows": 4,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "used_amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "source_payment_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "source_offer_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "entry_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "reversal_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "void_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "voided_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "client_forms": {
+      "mysql_table": "client_forms",
+      "rows": 0,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "form_type",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "details",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "form_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "client_memberships": {
+      "mysql_table": "client_memberships",
+      "rows": 15,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "tier_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "tier_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_use_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "gift_use_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "gift_validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "started_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "expires_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "client_packages": {
+      "mysql_table": "client_packages",
+      "rows": 2,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "package_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sessions_remaining",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "client_remarks": {
+      "mysql_table": "client_remarks",
+      "rows": 4,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "body",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "author_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "author_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "author_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "client_sessions": {
+      "mysql_table": "client_sessions",
+      "rows": 3,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "offer_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "booking_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "payment_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "session_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status_since",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "notes",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "client_package_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "device_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "client_tag_links": {
+      "mysql_table": "client_tag_links",
+      "rows": 2,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "tag_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "client_tags": {
+      "mysql_table": "client_tags",
+      "rows": 2,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "color",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sort_order",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "clients": {
+      "mysql_table": "clients",
+      "rows": 15,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "phone",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "source",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "tags",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "notes",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "allergies",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "patch_test",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "delegation_requests": {
+      "mysql_table": "delegation_requests",
+      "rows": 39,
+      "migration": "0006_system.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "requester_user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "requester_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "requester_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "requester_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "target_admin_user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "target_admin_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "target_admin_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "entity_type",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "entity_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "item_label",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "decided_by_user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "decided_by_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "decided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "decided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "decision_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "decided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "executed_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "refund_session_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "payload",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "device_branches": {
+      "mysql_table": "device_branches",
+      "rows": 46,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "device_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch_key",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "devices": {
+      "mysql_table": "devices",
+      "rows": 17,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "notes",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "expenses": {
+      "mysql_table": "expenses",
+      "rows": 49,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "title",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "category",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "reversal_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "void_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "voided_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "followups": {
+      "mysql_table": "followups",
+      "rows": 3,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "due_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "gift_cards": {
+      "mysql_table": "gift_cards",
+      "rows": 0,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "code",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "initial_amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "balance",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "recipient_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "purchaser_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "gift_ledger": {
+      "mysql_table": "gift_ledger",
+      "rows": 25,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "used_amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "source_payment_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "entry_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "expires_on",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "reversal_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "void_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "voided_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "inventory_items": {
+      "mysql_table": "inventory_items",
+      "rows": 0,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "category",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "quantity",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "unit",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "min_quantity",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "price_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "loyalty_events": {
+      "mysql_table": "loyalty_events",
+      "rows": 3,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "points",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "membership_purchases": {
+      "mysql_table": "membership_purchases",
+      "rows": 14,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "tier_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "tier_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "method",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "purchased_on",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "reversal_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "void_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "voided_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "membership_tiers": {
+      "mysql_table": "membership_tiers",
+      "rows": 12,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "is_default",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "gift_balance_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_use_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "gift_use_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "gift_validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "purchase_price_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "threshold_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "window_months",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "validity_months",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sort_order",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "window_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "meta": {
+      "mysql_table": "meta",
+      "rows": 16,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "key",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "value",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "offer_lines": {
+      "mysql_table": "offer_lines",
+      "rows": 0,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "offer_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "service_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "unit_price_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "quantity",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "offers": {
+      "mysql_table": "offers",
+      "rows": 0,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "description",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "start_date",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "execution_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "price_before_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "discount_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "final_price_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "packages": {
+      "mysql_table": "packages",
+      "rows": 2,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "sessions_total",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "price_egp",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "payment_methods": {
+      "mysql_table": "payment_methods",
+      "rows": 6,
+      "migration": "0002_seed_reference.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "key",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "name_en",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "needs_image",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "image_required",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "needs_ref",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "ref_required",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "ref_label",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branches",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sort_order",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "payments": {
+      "mysql_table": "payments",
+      "rows": 194,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "booking_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "method",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "paid_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "gift_used",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "cashback_used",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "offer_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "payment_code",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "reversal_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "void_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "voided_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "pos_txn_ref",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "proof_blob_key",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "refund_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "refund_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "refund_session_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "posts": {
+      "mysql_table": "posts",
+      "rows": 4,
+      "migration": "0006_system.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "title",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "platform",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "content",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "scheduled_for",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "promotions": {
+      "mysql_table": "promotions",
+      "rows": 1,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "code",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "value",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "start_date",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "end_date",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "reminder_logs": {
+      "mysql_table": "reminder_logs",
+      "rows": 1,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "booking_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "due_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "resources": {
+      "mysql_table": "resources",
+      "rows": 0,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "retail_sales": {
+      "mysql_table": "retail_sales",
+      "rows": 0,
+      "migration": "0005_finance.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "item_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "quantity",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "amount",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "method",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sale_date",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "reversal_of_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "void_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "voided_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "voided_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "void_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "reviews": {
+      "mysql_table": "reviews",
+      "rows": 5,
+      "migration": "0006_system.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "booking_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "rating",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "comment",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "source",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "service_categories": {
+      "mysql_table": "service_categories",
+      "rows": 28,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sort_order",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "service_detail_lines": {
+      "mysql_table": "service_detail_lines",
+      "rows": 767,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "text",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sort_order",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "service_devices": {
+      "mysql_table": "service_devices",
+      "rows": 4,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "device_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "service_terms": {
+      "mysql_table": "service_terms",
+      "rows": 175,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "text",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "service_treatments": {
+      "mysql_table": "service_treatments",
+      "rows": 3,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "treatment_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "services": {
+      "mysql_table": "services",
+      "rows": 106,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "category_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "price_egp",
+          "sqlite_type": "REAL",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "price_kind",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "price_status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "duration_min",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "description",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "devices",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "treatments",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "problems",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "aftercare",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "recovery_days",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "gap_days",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "expected_sessions",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "sessions_note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "kb_id",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "session_status_defs": {
+      "mysql_table": "session_status_defs",
+      "rows": 10,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "key",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "label",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "validity_days",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "is_terminal",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "is_system",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sort_order",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "staff": {
+      "mysql_table": "staff",
+      "rows": 6,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "active",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "commission_percent",
+          "sqlite_type": "REAL",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        }
+      ]
+    },
+    "treatments": {
+      "mysql_table": "treatments",
+      "rows": 14,
+      "migration": "0003_catalog.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "notes",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "user_branch_permissions": {
+      "mysql_table": "user_branch_permissions",
+      "rows": 0,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch_key",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "permissions",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "user_group_members": {
+      "mysql_table": "user_group_members",
+      "rows": 12,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "group_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "user_id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "user_groups": {
+      "mysql_table": "user_groups",
+      "rows": 17,
+      "migration": "0001_core.sql",
+      "columns": [
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "description",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "branch_keys",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "permissions",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    },
+    "waitlist_entries": {
+      "mysql_table": "waitlist_entries",
+      "rows": 0,
+      "migration": "0004_clients_bookings.sql",
+      "columns": [
+        {
+          "name": "id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": true
+        },
+        {
+          "name": "client_name",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "phone",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "service_id",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "branch",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "preferred_date",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "preferred_time_note",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "notes",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "demo",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "created_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "uuid",
+          "sqlite_type": "TEXT",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "updated_at",
+          "sqlite_type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "sync_state",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_at",
+          "sqlite_type": "INTEGER",
+          "notnull": false,
+          "pk": false
+        },
+        {
+          "name": "deleted_by",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_by_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_username",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_auth_role",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "deleted_reason",
+          "sqlite_type": "TEXT",
+          "notnull": true,
+          "pk": false
+        }
+      ]
+    }
+  },
+  "totals": {
+    "tables": 52,
+    "rows": 3487
+  },
+  "kb_absorption": {
+    "prices": [
+      {
+        "kb_id": "dark-circles-hollow-combo",
+        "found": true,
+        "service_id": 105,
+        "name": "جلسة الهالات والتجويف معًا",
+        "current": {
+          "price_egp": null,
+          "price_kind": "none",
+          "price_status": "confirmed"
+        },
+        "proposed": {
+          "price_egp": 2000,
+          "price_kind": "fixed",
+          "price_status": "confirmed",
+          "price_source": "kb_live_2026-12-06"
+        },
+        "change": "SET price_egp, price_kind='fixed', price_status='confirmed' (also fixes the confirmed-without-price contradiction)"
+      },
+      {
+        "kb_id": "exosomes-eye",
+        "found": true,
+        "service_id": 40,
+        "name": "Exosomes - العين فقط",
+        "current": {
+          "price_egp": null,
+          "price_kind": "none",
+          "price_status": "confirmed"
+        },
+        "proposed": {
+          "price_egp": 2000,
+          "price_kind": "fixed",
+          "price_status": "confirmed",
+          "price_source": "kb_live_2026-12-06"
+        },
+        "change": "SET price_egp, price_kind='fixed', price_status='confirmed' (also fixes the confirmed-without-price contradiction)"
+      },
+      {
+        "kb_id": "mesobotox",
+        "found": true,
+        "service_id": 102,
+        "name": "Mesobotox / ميزوبوتكس",
+        "current": {
+          "price_egp": null,
+          "price_kind": "none",
+          "price_status": "confirmed"
+        },
+        "proposed": {
+          "price_egp": 4000,
+          "price_kind": "fixed",
+          "price_status": "confirmed",
+          "price_source": "kb_live_2026-12-06"
+        },
+        "change": "SET price_egp, price_kind='fixed', price_status='confirmed' (also fixes the confirmed-without-price contradiction)"
+      },
+      {
+        "kb_id": "mesofiller",
+        "found": true,
+        "service_id": 101,
+        "name": "Mesofiller / ميزوفيلر",
+        "current": {
+          "price_egp": null,
+          "price_kind": "none",
+          "price_status": "confirmed"
+        },
+        "proposed": {
+          "price_egp": 4000,
+          "price_kind": "fixed",
+          "price_status": "confirmed",
+          "price_source": "kb_live_2026-12-06"
+        },
+        "change": "SET price_egp, price_kind='fixed', price_status='confirmed' (also fixes the confirmed-without-price contradiction)"
+      }
+    ],
+    "notes": [
+      {
+        "kb_id": "emergency-glass-skin",
+        "service_id": 107,
+        "system_description_chars": 253,
+        "kb_description_chars": 720,
+        "action": "DRAFT — description write rule is fixed by the SDD; do NOT blindly overwrite the system description (study D10: system text is longer by design). Labels 1->14, areas/claims/goals/procedure/results/source_titles to be merged into service_detail_lines."
+      },
+      {
+        "kb_id": "plasmage-full-eye",
+        "service_id": 7,
+        "current_price": 2000.0,
+        "current_price_status": "confirmed",
+        "action": "DRAFT — amount unchanged (2,000); set price_source='management_price_list_2026-08-10' on absorption; price_status value fixed by the SDD (KB status vocabulary differs)."
+      },
+      {
+        "topic": "concerns",
+        "action": "DRAFT — no concerns table exists in the system; SDD decides whether to add one or keep concerns derived in the KB only."
+      }
+    ]
+  }
+}

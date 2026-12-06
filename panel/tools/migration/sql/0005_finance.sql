@@ -1,0 +1,202 @@
+-- Migration 0005_finance.sql — REGENERATED 2026-12-06 (N4 fix).
+-- DDL taken VERBATIM from SDD §3.5 (the final reference; any draft
+-- difference is resolved in favour of §3.5). File split per SDD §3.9.
+-- Tables in this file (7): `payments`, `expenses`, `offers`, `offer_lines`, `promotions`, `inventory_items`, `retail_sales`.
+-- Idempotent by construction: CREATE TABLE IF NOT EXISTS /
+-- INSERT IGNORE — a re-run after an interruption resumes safely.
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS=0;
+
+CREATE TABLE IF NOT EXISTS `payments` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `booking_id` BIGINT UNSIGNED NOT NULL,
+  `amount` DECIMAL(10,2) NOT NULL,
+  `method` VARCHAR(64) NOT NULL,
+  `note` TEXT NOT NULL DEFAULT '',
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `paid_at` BIGINT NOT NULL,
+  `uuid` VARCHAR(64) NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `gift_used` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `cashback_used` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `offer_id` BIGINT UNSIGNED NULL,
+  `payment_code` VARCHAR(32) NULL,
+  `reversal_of_id` BIGINT UNSIGNED NULL,
+  `void_reason` TEXT NOT NULL DEFAULT '',
+  `voided_at` BIGINT NULL,
+  `voided_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `voided_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `voided_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `void_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `void_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `void_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `pos_txn_ref` VARCHAR(128) NOT NULL DEFAULT '',
+  `proof_image_path` VARCHAR(255) NULL DEFAULT NULL COMMENT 'أعيدت تسميته من proof_blob_key — ملف على الهوست لا blob (§3.8)',
+  `refund_of_id` BIGINT UNSIGNED NULL,
+  `refund_reason` TEXT NOT NULL DEFAULT '',
+  `refund_session_id` BIGINT UNSIGNED NULL,
+  INDEX `idx_payments_booking` (`booking_id`),
+  INDEX `idx_payments_code` (`payment_code`),
+  INDEX `idx_payments_uuid` (`uuid`),
+  CONSTRAINT `fk_p_booking` FOREIGN KEY (`booking_id`) REFERENCES `bookings` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_p_offer` FOREIGN KEY (`offer_id`) REFERENCES `offers` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_p_reversal` FOREIGN KEY (`reversal_of_id`) REFERENCES `payments` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_p_refund_of` FOREIGN KEY (`refund_of_id`) REFERENCES `payments` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_p_refund_session` FOREIGN KEY (`refund_session_id`) REFERENCES `client_sessions` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `expenses` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(255) NOT NULL,
+  `category` VARCHAR(128) NOT NULL DEFAULT 'تشغيل',
+  `amount` DECIMAL(10,2) NOT NULL,
+  `date` DATE NOT NULL,
+  `branch` VARCHAR(191) NOT NULL DEFAULT 'both',
+  `note` TEXT NOT NULL DEFAULT '',
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` BIGINT NOT NULL,
+  `uuid` VARCHAR(64) NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `reversal_of_id` BIGINT UNSIGNED NULL,
+  `void_reason` TEXT NOT NULL DEFAULT '',
+  `voided_at` BIGINT NULL,
+  `voided_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `voided_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `voided_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `void_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `void_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `void_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  CONSTRAINT `fk_e_reversal` FOREIGN KEY (`reversal_of_id`) REFERENCES `expenses` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `offers` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `description` TEXT NOT NULL DEFAULT '',
+  `kind` VARCHAR(32) NOT NULL DEFAULT 'offer',
+  `start_date` DATE NULL,
+  `validity_days` INT NOT NULL DEFAULT 30,
+  `execution_days` INT NOT NULL DEFAULT 1,
+  `price_before_egp` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `discount_percent` DECIMAL(8,2) NOT NULL DEFAULT 0.00,
+  `final_price_egp` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `cashback_percent` DECIMAL(8,2) NOT NULL DEFAULT 0.00,
+  `active` TINYINT(1) NOT NULL DEFAULT 1,
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `uuid` VARCHAR(64) NULL,
+  `created_at` BIGINT NOT NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `deleted_at` BIGINT NULL,
+  `deleted_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_reason` TEXT NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `offer_lines` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `offer_id` BIGINT UNSIGNED NOT NULL,
+  `service_id` BIGINT UNSIGNED NOT NULL,
+  `service_name` VARCHAR(255) NOT NULL DEFAULT '',
+  `unit_price_egp` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `quantity` INT NOT NULL DEFAULT 1,
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `uuid` VARCHAR(64) NULL,
+  `created_at` BIGINT NOT NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `deleted_at` BIGINT NULL,
+  `deleted_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_reason` TEXT NOT NULL DEFAULT '',
+  CONSTRAINT `fk_ol_offer` FOREIGN KEY (`offer_id`) REFERENCES `offers` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_ol_service` FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `promotions` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `code` VARCHAR(64) NOT NULL DEFAULT '',
+  `kind` VARCHAR(32) NOT NULL DEFAULT 'percent',
+  `value` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `start_date` DATE NULL,
+  `end_date` DATE NULL,
+  `active` TINYINT(1) NOT NULL DEFAULT 1,
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` BIGINT NOT NULL,
+  `uuid` VARCHAR(64) NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `deleted_at` BIGINT NULL,
+  `deleted_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_reason` TEXT NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `inventory_items` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `category` VARCHAR(128) NOT NULL DEFAULT 'مستلزمات جلسات',
+  `branch` VARCHAR(191) NOT NULL DEFAULT 'both',
+  `quantity` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `unit` VARCHAR(32) NOT NULL DEFAULT 'قطعة',
+  `min_quantity` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `price_egp` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` BIGINT NOT NULL,
+  `uuid` VARCHAR(64) NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `deleted_at` BIGINT NULL,
+  `deleted_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `deleted_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `deleted_reason` TEXT NOT NULL DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `retail_sales` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `item_id` BIGINT UNSIGNED NOT NULL,
+  `client_id` BIGINT UNSIGNED NULL,
+  `quantity` DECIMAL(10,2) NOT NULL DEFAULT 1.00,
+  `amount` DECIMAL(10,2) NOT NULL,
+  `method` VARCHAR(64) NOT NULL DEFAULT 'cash',
+  `sale_date` DATE NOT NULL,
+  `demo` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` BIGINT NOT NULL,
+  `uuid` VARCHAR(64) NULL,
+  `updated_at` BIGINT NOT NULL DEFAULT 0,
+  `sync_state` VARCHAR(16) NOT NULL DEFAULT 'local',
+  `reversal_of_id` BIGINT UNSIGNED NULL,
+  `void_reason` TEXT NOT NULL DEFAULT '',
+  `voided_at` BIGINT NULL,
+  `voided_by` VARCHAR(128) NOT NULL DEFAULT '',
+  `voided_by_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `voided_by_role` VARCHAR(64) NOT NULL DEFAULT '',
+  `void_auth` VARCHAR(128) NOT NULL DEFAULT '',
+  `void_auth_username` VARCHAR(128) NOT NULL DEFAULT '',
+  `void_auth_role` VARCHAR(64) NOT NULL DEFAULT '',
+  CONSTRAINT `fk_rs_item` FOREIGN KEY (`item_id`) REFERENCES `inventory_items` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_rs_client` FOREIGN KEY (`client_id`) REFERENCES `clients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_rs_reversal` FOREIGN KEY (`reversal_of_id`) REFERENCES `retail_sales` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS=1;

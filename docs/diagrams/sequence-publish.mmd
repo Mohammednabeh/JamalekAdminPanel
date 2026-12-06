@@ -1,0 +1,31 @@
+%% Sequence — النشر الفوري System → KB (SDD §5.3, §5.4)
+%% Render: mmdc -i sequence-publish.mmd -o sequence-publish.png
+sequenceDiagram
+    autonumber
+    actor U as موظف / إدارة
+    participant UI as واجهة React
+    participant API as API /services (PHP)
+    participant DB as MySQL
+    participant PUB as Sync/Publisher
+    participant EP as endpoint sync.php (الهوست)
+    participant J as Jamalek_Knowledge_Base.json
+    participant G as توليد MD/DOCX
+
+    U->>UI: حفظ خدمة / سعر (upsert)
+    UI->>API: PUT /api/v1/services/{id} + CSRF
+    API->>API: فحص الصلاحية + نطاق الفرع + التحقق
+    API->>DB: transaction: خدمة + detail + terms + روابط
+    DB-->>API: نجاح (commit)
+    API->>PUB: publish(delta الخدمة)
+    PUB->>PUB: بناء delta + Idempotency-Key
+    PUB->>EP: POST JSON + Bearer token
+    EP->>EP: تحقق التوكن + JSON + Idempotency-Key
+    EP->>J: قراءة الحي + نسخة احتياطية (آخر 10)
+    EP->>J: دمج delta + كتابة ذرّية (tmp + rename)
+    EP->>G: توليد MD/DOCX 01..05
+    EP-->>PUB: 200 {applied, backup, generated}
+    PUB->>DB: kb_sync_log (out, ok)
+    API-->>UI: 200 الخدمة + تمت المزامنة
+    UI-->>U: حفظ + ظهور فوري في الـ KB
+
+    Note over PUB,EP: عند فشل الإرسال: الحفظ ينجح أولًا،<br/>يُسجَّل failed، إعادة محاولة مرتين،<br/>ثم شارة «مزامنة معلّقة» + زر إعادة يدوية (§5.3.4)

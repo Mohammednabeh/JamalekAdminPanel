@@ -1,0 +1,31 @@
+%% Sequence — الاستيعاب KB → System (SDD §5.2)
+%% Render: mmdc -i sequence-ingest.mmd -o sequence-ingest.png
+sequenceDiagram
+    autonumber
+    actor A as الإدارة / محمد
+    participant UI as واجهة React
+    participant API as API /sync/ingest (PHP)
+    participant ING as Sync/Ingester
+    participant F as الملف الحي (نسخة FTP)
+    participant DB as MySQL
+    participant LOG as kb_sync_log
+
+    A->>UI: طلب تقرير diff تجريبي
+    UI->>API: POST /api/v1/sync/ingest/dry-run
+    API->>ING: dryRun()
+    ING->>F: قراءة Jamalek_Knowledge_Base.json + فحص UTF-8
+    ING->>DB: قراءة services الحالية (للمقارنة)
+    ING-->>API: تقرير diff صفًا بصف (بلا كتابة)
+    API-->>UI: التقرير: 4 أسعار + EGS + plasmage + concerns + clinic
+    UI-->>A: مراجعة التقرير
+    A->>UI: اعتماد التقرير
+    UI->>API: POST /api/v1/sync/ingest/apply {report_id}
+    API->>ING: apply()
+    ING->>DB: transaction: الأسعار الأربعة (confirmed + المصدر)<br/>+ وصف EGS (الأساسي فقط) + سطور detail + problems + clinic
+    DB-->>ING: commit
+    ING->>LOG: direction=in, status=ok
+    ING-->>API: نتيجة التطبيق + رفع قفل النشر الصادر
+    API-->>UI: 200 الاستيعاب مكتمل
+    UI-->>A: لا صف confirmed بلا سعر + قفل النشر مرفوع
+
+    Note over ING,F: knowledge_sources لا تُنقل (مولّدة على جانب الـ KB)<br/>وبندا review_needed المتنازع عليهما يبقيان مفتوحين

@@ -1,0 +1,53 @@
+%% Component diagram — Jamalek Admin Panel v2 (SDD §1, §2, §9)
+%% Render: mmdc -i component-diagram.mmd -o component-diagram.png
+flowchart TB
+    subgraph CF["Cloudflare — HTTPS + حماية"]
+        CF1["WAF / 403 rules"]
+    end
+    User["مستخدم اللوحة<br/>(إدارة / استقبال / معالِجة)"] --> CF
+    Visitor["زائر الـ KB<br/>(عميل يتصفح الخدمات)"] --> CF
+    CF --> Host["Namecheap shared host<br/>Apache / LiteSpeed + PHP 8"]
+
+    subgraph Host
+        subgraph Panel["panel/ — لوحة الإدارة"]
+            UI["الواجهة الأمامية<br/>React مبني إلى static<br/>panel/public/assets/"]
+            API["API Front Controller<br/>panel/public/api/index.php<br/>/api/v1/* — stateless"]
+            Core["app/Core/<br/>Router · Auth · Config<br/>Database · Errors · Csrf"]
+            Domain["app/Domain/<br/>Catalog · Booking · Finance<br/>Clients · People · Reports · Settings"]
+            Shared["app/Shared/<br/>Audit · SoftDelete · Reversal<br/>BranchScope · Validate · Codes"]
+            Sync["app/Sync/<br/>Mapper · Publisher<br/>Ingester · Verifier · ImageTransfer"]
+            Inst["المثبّت<br/>panel/public/install/"]
+            Storage["panel/storage/<br/>uploads · backups · logs<br/>(خارج الويب)"]
+        end
+        subgraph KB["kb/ — قاعدة المعرفة"]
+            Viewer["العارض العام<br/>index.php + public.js<br/>(قراءة فقط — الصفحة الرئيسية = الخدمات)"]
+            EP["endpoint الكتابة<br/>endpoint/sync.php<br/>Bearer token · كتابة ذرّية"]
+            JSON[("Jamalek_Knowledge_Base.json<br/>المخزن الوحيد للـ KB")]
+            IMG[("kb/images/services/<br/>صور الخدمات")]
+            BKP[("kb/data/backups/<br/>آخر 10 نسخ")]
+            GEN["توليد MD/DOCX<br/>KnowledgeSources"]
+        end
+        CFG["config.php<br/>(مركزي واحد — لا يُلتزم)"]
+    end
+
+    DB[("MySQL / MariaDB<br/>56 جدولًا — instance لكل مركز")]
+
+    UI --> API
+    API --> Core
+    Core --> Domain
+    Domain --> Shared
+    Domain --> Sync
+    Inst --> DB
+    Core --> DB
+    Domain --> DB
+    Sync -->|POST delta + Idempotency-Key| EP
+    EP --> JSON
+    EP --> IMG
+    EP --> BKP
+    EP --> GEN
+    Viewer -->|GET read مفلترة| EP
+    Viewer --> JSON
+    Sync --> Storage
+    CFG -.-> Core
+    CFG -.-> Sync
+    CFG -.-> EP

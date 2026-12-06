@@ -1,0 +1,495 @@
+%% ERD كامل — Jamalek Admin Panel v2 (SDD §3.5, §9)
+%% الأعمدة الكاملة مرجعها الوحيد §3.5 في SDD.md — هنا المفتاح الأساسي
+%% والمفاتيح الأجنبية وأهم الأعمدة فقط لتبقى الصورة مقروءة.
+%% Render: mmdc -i erd-full.mmd -o erd-full.png
+erDiagram
+    %% --- النواة والأشخاص ---
+    meta {
+        string key_col PK
+        string value
+    }
+    branches {
+        bigint id PK
+        string key_col UK
+        string name
+        string city
+        decimal monthly_goal_egp
+        json work_days
+        json soft_avoid_days
+        bigint deleted_at
+    }
+    app_roles {
+        bigint id PK
+        string key_col UK
+        string name
+        json permissions
+    }
+    app_users {
+        bigint id PK
+        string username UK
+        string display_name
+        string password_hash
+        bigint role_id FK
+        bigint deleted_at
+    }
+    user_groups {
+        bigint id PK
+        string name
+        json branch_keys
+        json permissions
+        bigint deleted_at
+    }
+    user_group_members {
+        bigint id PK
+        bigint group_id FK
+        bigint user_id FK
+    }
+    user_branch_permissions {
+        bigint id PK
+        bigint user_id FK
+        string branch_key
+        json permissions
+    }
+    staff {
+        bigint id PK
+        string name
+        string branch
+        decimal commission_percent
+        bigint user_id FK
+        bigint deleted_at
+    }
+    session_status_defs {
+        bigint id PK
+        string key_col UK
+        string label
+        int validity_days
+    }
+    permissions {
+        string key_col PK
+        string module
+        string label_ar
+        int level
+    }
+    currencies {
+        string code PK
+        string symbol_ar
+        string symbol_en
+        string name_ar
+    }
+    login_attempts {
+        bigint id PK
+        string username
+        string ip_address
+        int success
+        bigint attempted_at
+    }
+    migrations {
+        bigint id PK
+        string migration UK
+        int batch
+        bigint applied_at
+    }
+
+    %% --- الكتالوج ---
+    service_categories {
+        bigint id PK
+        string name
+        int sort_order
+        bigint deleted_at
+    }
+    services {
+        bigint id PK
+        string name
+        bigint category_id FK
+        decimal price_egp
+        string price_kind
+        string price_status
+        string price_source
+        string image_path
+        string kb_id
+        bigint deleted_at
+    }
+    service_detail_lines {
+        bigint id PK
+        bigint service_id FK
+        string kind
+        string text
+        int sort_order
+        bigint deleted_at
+    }
+    service_terms {
+        bigint id PK
+        string kind
+        string text
+        bigint deleted_at
+    }
+    devices {
+        bigint id PK
+        string name
+        string status
+        bigint deleted_at
+    }
+    treatments {
+        bigint id PK
+        string name
+        bigint deleted_at
+    }
+    service_devices {
+        bigint id PK
+        bigint service_id FK
+        bigint device_id FK
+        bigint deleted_at
+    }
+    service_treatments {
+        bigint id PK
+        bigint service_id FK
+        bigint treatment_id FK
+        bigint deleted_at
+    }
+    device_branches {
+        bigint id PK
+        bigint device_id FK
+        string branch_key
+        bigint deleted_at
+    }
+
+    %% --- العملاء والعضويات ---
+    clients {
+        bigint id PK
+        string name
+        string phone
+        string source
+        bigint deleted_at
+    }
+    client_tags {
+        bigint id PK
+        string name
+        string color
+        bigint deleted_at
+    }
+    client_tag_links {
+        bigint id PK
+        bigint client_id FK
+        bigint tag_id FK
+        bigint deleted_at
+    }
+    client_remarks {
+        bigint id PK
+        bigint client_id FK
+        string body
+        bigint deleted_at
+    }
+    client_forms {
+        bigint id PK
+        bigint client_id FK
+        string form_type
+        string status
+        string form_date
+        bigint deleted_at
+    }
+    membership_tiers {
+        bigint id PK
+        string name
+        int is_default
+        decimal cashback_percent
+        decimal purchase_price_egp
+        bigint deleted_at
+    }
+    client_memberships {
+        bigint id PK
+        bigint client_id FK
+        bigint tier_id FK
+        string expires_on
+        bigint deleted_at
+    }
+    membership_purchases {
+        bigint id PK
+        bigint client_id FK
+        bigint tier_id FK
+        decimal amount
+        string purchased_on
+        bigint reversal_of_id FK
+    }
+    packages {
+        bigint id PK
+        string name
+        bigint service_id FK
+        int sessions_total
+        decimal price_egp
+        bigint deleted_at
+    }
+    client_packages {
+        bigint id PK
+        bigint client_id FK
+        bigint package_id FK
+        int sessions_remaining
+        string status
+        bigint deleted_at
+    }
+    cashback_ledger {
+        bigint id PK
+        bigint client_id FK
+        decimal amount
+        decimal used_amount
+        string entry_date
+        bigint reversal_of_id FK
+    }
+    gift_ledger {
+        bigint id PK
+        bigint client_id FK
+        decimal amount
+        decimal used_amount
+        string entry_date
+        bigint reversal_of_id FK
+    }
+    gift_cards {
+        bigint id PK
+        string code
+        decimal initial_amount
+        decimal balance
+        string status
+        bigint deleted_at
+    }
+    loyalty_events {
+        bigint id PK
+        bigint client_id FK
+        int points
+        bigint deleted_at
+    }
+
+    %% --- الحجوزات ---
+    bookings {
+        bigint id PK
+        bigint client_id FK
+        bigint service_id FK
+        bigint staff_id FK
+        string branch
+        string date
+        string start_time
+        decimal price_egp
+        string status
+        bigint device_id FK
+        bigint deleted_at
+    }
+    client_sessions {
+        bigint id PK
+        bigint client_id FK
+        bigint service_id FK
+        bigint booking_id FK
+        bigint payment_id FK
+        string session_date
+        string status
+        bigint client_package_id FK
+        bigint device_id FK
+        bigint deleted_at
+    }
+    resources {
+        bigint id PK
+        string name
+        string kind
+        string branch
+        bigint deleted_at
+    }
+    blocked_times {
+        bigint id PK
+        bigint staff_id FK
+        bigint resource_id FK
+        string date
+        string start_time
+        string end_time
+        bigint deleted_at
+    }
+    followups {
+        bigint id PK
+        bigint client_id FK
+        string due_date
+        string status
+        bigint deleted_at
+    }
+    reminder_logs {
+        bigint id PK
+        bigint booking_id FK
+        string kind
+        string status
+        string due_date
+        bigint deleted_at
+    }
+    waitlist_entries {
+        bigint id PK
+        string client_name
+        string phone
+        bigint service_id FK
+        string status
+        bigint deleted_at
+    }
+
+    %% --- المالية ---
+    payment_methods {
+        bigint id PK
+        string key_col UK
+        string name
+        int needs_image
+        int needs_ref
+        json branches
+        bigint deleted_at
+    }
+    payments {
+        bigint id PK
+        bigint booking_id FK
+        decimal amount
+        string method
+        bigint paid_at
+        string payment_code
+        string proof_image_path
+        bigint reversal_of_id FK
+        bigint refund_of_id FK
+        bigint refund_session_id FK
+    }
+    expenses {
+        bigint id PK
+        string title
+        decimal amount
+        string date
+        string branch
+        bigint reversal_of_id FK
+    }
+    offers {
+        bigint id PK
+        string name
+        decimal final_price_egp
+        decimal discount_percent
+        bigint deleted_at
+    }
+    offer_lines {
+        bigint id PK
+        bigint offer_id FK
+        bigint service_id FK
+        decimal unit_price_egp
+        int quantity
+        bigint deleted_at
+    }
+    promotions {
+        bigint id PK
+        string name
+        string code
+        string kind
+        decimal value
+        bigint deleted_at
+    }
+    inventory_items {
+        bigint id PK
+        string name
+        decimal quantity
+        decimal price_egp
+        bigint deleted_at
+    }
+    retail_sales {
+        bigint id PK
+        bigint item_id FK
+        bigint client_id FK
+        decimal amount
+        string sale_date
+        bigint reversal_of_id FK
+    }
+
+    %% --- النظام ---
+    audit_log {
+        bigint id PK
+        bigint actor_user_id
+        string action
+        string entity_type
+        bigint entity_id
+        string result
+        bigint created_at
+    }
+    delegation_requests {
+        bigint id PK
+        bigint requester_user_id
+        bigint target_admin_user_id
+        string kind
+        string entity_type
+        bigint entity_id
+        string status
+        json payload
+    }
+    posts {
+        bigint id PK
+        string title
+        string platform
+        string status
+        bigint deleted_at
+    }
+    reviews {
+        bigint id PK
+        bigint client_id FK
+        bigint booking_id FK
+        int rating
+        bigint deleted_at
+    }
+    kb_sync_log {
+        bigint id PK
+        string direction
+        string entity
+        string entity_id
+        string action
+        string status
+        string idempotency_key UK
+        bigint created_at
+    }
+
+    %% --- العلاقات الرئيسية ---
+    app_users }o--|| app_roles : role_id
+    user_group_members }o--|| user_groups : group_id
+    user_group_members }o--|| app_users : user_id
+    user_branch_permissions }o--|| app_users : user_id
+    staff }o--o| app_users : user_id
+    services }o--o| service_categories : category_id
+    service_detail_lines }o--|| services : service_id
+    service_devices }o--|| services : service_id
+    service_devices }o--|| devices : device_id
+    service_treatments }o--|| services : service_id
+    service_treatments }o--|| treatments : treatment_id
+    device_branches }o--|| devices : device_id
+    client_tag_links }o--|| clients : client_id
+    client_tag_links }o--|| client_tags : tag_id
+    client_remarks }o--|| clients : client_id
+    client_forms }o--|| clients : client_id
+    client_memberships |o--|| clients : client_id
+    client_memberships }o--o| membership_tiers : tier_id
+    membership_purchases }o--|| clients : client_id
+    membership_purchases }o--|| membership_tiers : tier_id
+    packages }o--o| services : service_id
+    client_packages }o--|| clients : client_id
+    client_packages }o--|| packages : package_id
+    cashback_ledger }o--|| clients : client_id
+    gift_ledger }o--|| clients : client_id
+    loyalty_events }o--|| clients : client_id
+    bookings }o--|| clients : client_id
+    bookings }o--|| services : service_id
+    bookings }o--o| staff : staff_id
+    bookings }o--o| devices : device_id
+    client_sessions }o--|| clients : client_id
+    client_sessions }o--|| services : service_id
+    client_sessions }o--o| bookings : booking_id
+    client_sessions }o--o| payments : payment_id
+    client_sessions }o--o| offers : offer_id
+    client_sessions }o--o| client_packages : client_package_id
+    blocked_times }o--o| staff : staff_id
+    blocked_times }o--o| resources : resource_id
+    followups }o--|| clients : client_id
+    reminder_logs }o--|| bookings : booking_id
+    waitlist_entries }o--o| services : service_id
+    payments }o--|| bookings : booking_id
+    payments }o--o| offers : offer_id
+    payments }o--o| payments : reversal_of_id
+    payments }o--o| payments : refund_of_id
+    payments }o--o| client_sessions : refund_session_id
+    expenses }o--o| expenses : reversal_of_id
+    offer_lines }o--|| offers : offer_id
+    offer_lines }o--|| services : service_id
+    retail_sales }o--|| inventory_items : item_id
+    retail_sales }o--o| clients : client_id
+    retail_sales }o--o| retail_sales : reversal_of_id
+    reviews }o--o| clients : client_id
+    reviews }o--o| bookings : booking_id
+    delegation_requests }o--o| client_sessions : refund_session_id
