@@ -1,0 +1,12 @@
+# Panel public root — shared-host rules.
+# - Everything except index.php / install/ / assets/ is reached through the
+#   front controller; direct PHP access outside public/ is impossible by
+#   layout (app/ and config/ sit above the document root when the host
+#   allows it; when the host forces the repo root as document root, the
+#   config/.htaccess below still blocks config files).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
