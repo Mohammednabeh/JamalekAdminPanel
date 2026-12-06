@@ -1,0 +1,40 @@
+# Secrets and live data — never committed.
+panel/config/config.php
+kb/config.php
+.env
+*.env
+*.pem
+*.key
+
+# Installer state (per-install, not source).
+panel/config/installed.lock
+
+# Legacy database copy + harness work products (local only).
+# R17: the live-data copy lives OUTSIDE the repo at
+# ../jamalek-admin-panel-v2-work/app.db (never in the tree). The patterns
+# below are defence in depth — any .db dropped into the tree by mistake
+# stays uncommitted. The SQL dump (--dump-sql) is likewise written outside
+# the repo, next to the source DB.
+panel/tools/migration/work/
+panel/tools/migration/schema-row-counts.json
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# KB per-instance data (generated from the owning center's catalog).
+kb/data/
+
+# Uploads (per-install files).
+panel/public/uploads/*
+!panel/public/uploads/.htaccess
+!panel/public/uploads/.gitkeep
+
+# Build / dependencies / OS.
+node_modules/
+vendor/
+dist/
+*.log
+.DS_Store
+Thumbs.db
