@@ -1,0 +1,13 @@
+# kb/ — never serve the store, the config, the backups or the logs.
+<FilesMatch "(knowledge\.json|config\.php|sync_changes\.log)$">
+    Require all denied
+</FilesMatch>
+# Pass the Authorization header through to PHP (Apache + PHP-FPM/CGI
+# drops it from $_SERVER otherwise — the Bearer token needs it).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
