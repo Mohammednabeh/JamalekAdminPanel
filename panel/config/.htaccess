@@ -1,0 +1,2 @@
+# config/ must never be served by the web server.
+Require all denied
